@@ -1,0 +1,99 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+/* Custom Leaflet coffee pin markers */
+.buscafe-marker-wrapper {
+  background: transparent;
+  border: none;
+}
+
+.buscafe-pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px 5px 7px;
+  border-radius: 9999px;
+  background: #231610;
+  color: #f7f3ec;
+  border: 1.5px solid rgba(247, 243, 236, 0.9);
+  box-shadow: 0 6px 16px rgba(35, 22, 16, 0.28);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  transform: translate(-50%, -100%);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.15s ease, color 0.15s ease;
+  cursor: pointer;
+}
+
+.buscafe-pin:hover {
+  transform: translate(-50%, -108%) scale(1.04);
+  background: #3b2419;
+}
+
+.buscafe-pin--active {
+  background: #c87d3b;
+  color: #1b110c;
+  border-color: #231610;
+  transform: translate(-50%, -112%) scale(1.1);
+  z-index: 900 !important;
+  box-shadow: 0 10px 24px rgba(200, 125, 59, 0.45);
+}
+
+.buscafe-pin-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: #c87d3b;
+  flex-shrink: 0;
+}
+
+.buscafe-pin--active .buscafe-pin-dot {
+  background: #231610;
+}
+
+.buscafe-user-pin {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #2563eb;
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.22), 0 4px 10px rgba(0, 0, 0, 0.25);
+  transform: translate(-50%, -50%);
+}
+
+.leaflet-container {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  background: #ede6dc;
+}
+
+.leaflet-tile-pane {
+  filter: saturate(0.78) sepia(0.12) brightness(1.02) contrast(0.97);
+}
+
+.leaflet-control-attribution {
+  font-size: 10px !important;
+  background: rgba(247, 243, 236, 0.85) !important;
+  color: #5e4b3c !important;
+  backdrop-filter: blur(4px);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
