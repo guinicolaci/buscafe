@@ -41,10 +41,8 @@ Funciona **pronto para uso sem precisar configurar `.env`**:
 ## Stack técnica
 
 - **React 19** + **TypeScript** + **Vite 6**
-- **Tailwind CSS v4**
-- **Leaflet** (mapa interativo + tiles OpenStreetMap/Carto)
-- **Framer Motion** (transições do painel de detalhes)
-- **Lucide React** (iconografia)
+- **shadcn/ui** (`Button`, `Input`, `Badge`, `Card`, `Dialog`, `Separator`) + **Radix UI**
+- **Tailwind CSS v4** + **Leaflet** (mapa interativo + OpenStreetMap) + **Framer Motion** + **Lucide React**
 
 ---
 

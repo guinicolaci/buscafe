@@ -23,6 +23,19 @@ import {
 import { BuscafeLogo } from "./components/BuscafeLogo";
 import { CoffeeMap } from "./components/CoffeeMap";
 import {
+  Badge,
+  Button,
+  Card,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  Input,
+  Separator,
+} from "./components/ui/shadcn";
+import {
   AMENITY_META,
   SAUDE_DEMO_CAFES,
   SAUDE_SP_ANCHOR,
@@ -366,13 +379,13 @@ export default function App() {
             <div className="flex items-center gap-2">
               <div className="relative flex-1 lg:w-72 lg:flex-none">
                 <Search className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-[#8C7563]" />
-                <input
+                <Input
                   type="search"
                   value={searchText}
                   onChange={(e) => setSearchText(e.target.value)}
                   placeholder="Filtrar por nome, V60, rua, coworking..."
                   aria-label="Filtrar cafeterias"
-                  className="h-9 w-full rounded-lg border border-[#DFD3C2] bg-white pl-8.5 pr-3 text-[13px] text-[#1F1611] outline-none transition-colors placeholder:text-[#9A8573] focus:border-[#C87D3B]"
+                  className="pl-8.5"
                 />
               </div>
 
@@ -768,21 +781,69 @@ export default function App() {
 
                 {/* Actions */}
                 <div className="mt-3 flex flex-wrap items-center gap-2">
-                  <a
-                    href={googleMapsDirectionsUrl(selectedCafe)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#231610] px-3.5 py-2 text-[12.5px] font-medium text-[#F7F3EC] transition-colors hover:bg-[#3A251B]"
-                  >
-                    <Navigation className="size-3.5 text-[#C87D3B]" />
-                    <span>Como chegar no Maps</span>
-                    <ExternalLink className="size-3 opacity-75" />
-                  </a>
+                  <Button asChild className="flex-1 rounded-xl">
+                    <a
+                      href={googleMapsDirectionsUrl(selectedCafe)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Navigation className="size-3.5 text-[#C87D3B]" />
+                      <span>Como chegar</span>
+                      <ExternalLink className="size-3 opacity-75" />
+                    </a>
+                  </Button>
 
-                  <button
-                    type="button"
+                  <Dialog>
+                    <DialogTrigger asChild>
+                      <Button variant="secondary" className="rounded-xl">
+                        <span>Detalhes</span>
+                      </Button>
+                    </DialogTrigger>
+                    <DialogContent>
+                      <DialogHeader>
+                        <div className="flex items-center gap-2">
+                          <Badge variant="warm">{selectedCafe.neighborhood}</Badge>
+                          <Badge variant="default">
+                            ★ {selectedCafe.rating.toFixed(1).replace(".", ",")}
+                          </Badge>
+                        </div>
+                        <DialogTitle>{selectedCafe.name}</DialogTitle>
+                        <DialogDescription>{selectedCafe.address}</DialogDescription>
+                      </DialogHeader>
+
+                      <Separator className="my-4" />
+
+                      <div className="space-y-3 text-[13px]">
+                        <p className="leading-relaxed text-[#4A382B]">
+                          {selectedCafe.description}
+                        </p>
+                        <Card className="p-3.5">
+                          <p className="font-mono text-[10.5px] uppercase text-[#9A7250]">
+                            Perfil &amp; Destaque
+                          </p>
+                          <p className="mt-1 font-medium text-[#231610]">
+                            {selectedCafe.signatureDrink}
+                          </p>
+                          <p className="mt-0.5 text-[12px] text-[#6E5A49]">
+                            {selectedCafe.roastProfile} · {selectedCafe.openHour}h às{" "}
+                            {selectedCafe.closeHour}h
+                          </p>
+                        </Card>
+                        <div className="flex flex-wrap gap-1.5">
+                          {selectedCafe.amenities.map((a) => (
+                            <Badge key={a} variant="outline">
+                              {AMENITY_META[a].label}
+                            </Badge>
+                          ))}
+                        </div>
+                      </div>
+                    </DialogContent>
+                  </Dialog>
+
+                  <Button
+                    variant="outline"
+                    className="rounded-xl"
                     onClick={() => handleCopyAddress(selectedCafe)}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#DFD3C2] bg-white px-3 py-2 text-[12px] font-medium text-[#231610] transition-colors hover:border-[#C87D3B]"
                   >
                     {copiedId === selectedCafe.id ? (
                       <>
@@ -795,7 +856,7 @@ export default function App() {
                         <span>Endereço</span>
                       </>
                     )}
-                  </button>
+                  </Button>
                 </div>
               </motion.aside>
             )}
