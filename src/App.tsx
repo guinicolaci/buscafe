@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Check,
-  Clock,
   Coffee,
   Compass,
   Copy,
@@ -13,11 +12,8 @@ import {
   Map as MapIcon,
   MapPin,
   Navigation,
-  PlugZap,
   Search,
-  Sparkles,
   Star,
-  Wifi,
   X,
 } from "lucide-react";
 import { BuscafeLogo } from "./components/BuscafeLogo";
@@ -302,18 +298,13 @@ export default function App() {
         <div className="mx-auto flex flex-wrap items-center justify-between gap-3 px-4 py-3 lg:px-6">
           {/* Brand */}
           <div className="flex items-center gap-2.5">
-            <BuscafeLogo className="size-9 shrink-0 shadow-xs" />
+            <BuscafeLogo className="size-8 shrink-0" />
             <div>
-              <div className="flex items-baseline gap-2">
-                <span className="font-serif text-[20px] font-semibold leading-none tracking-[-0.02em] text-[#231610]">
-                  Buscafé
-                </span>
-                <span className="rounded-full bg-[#EFE6D8] px-2 py-0.5 font-mono text-[10px] font-medium text-[#6C523D]">
-                  {anchor.mode === "demo-saude" ? "Saúde, SP" : "OSM ao vivo"}
-                </span>
-              </div>
+              <span className="font-serif text-[20px] font-semibold leading-none tracking-[-0.02em] text-[#231610]">
+                Buscafé
+              </span>
               <p className="mt-0.5 flex items-center gap-1 text-[12px] text-[#6E5A49]">
-                <MapPin className="size-3 shrink-0 text-[#C87D3B]" />
+                <MapPin className="size-3 shrink-0 text-[#A8622E]" />
                 <span className="max-w-[210px] truncate sm:max-w-[320px]">
                   {anchor.label}
                 </span>
@@ -325,23 +316,23 @@ export default function App() {
           <div className="flex flex-1 items-center justify-end gap-2 sm:flex-initial">
             <form
               onSubmit={handleSearchRegion}
-              className="hidden items-center overflow-hidden rounded-full border border-[#DFD3C2] bg-white pl-3 pr-1 transition-colors focus-within:border-[#C87D3B] md:flex"
+              className="hidden items-center overflow-hidden rounded-lg border border-[#DFD3C2] bg-white pl-3 pr-1 transition-colors focus-within:border-[#A8622E] md:flex"
             >
               <Compass className="size-3.5 text-[#8A725E]" />
               <input
                 type="text"
                 value={regionInput}
                 onChange={(e) => setRegionInput(e.target.value)}
-                placeholder="Buscar outro bairro (ex: Pinheiros, SP)..."
+                placeholder="Buscar bairro (ex: Pinheiros, SP)..."
                 aria-label="Buscar outro bairro ou cidade"
-                className="h-9 w-56 bg-transparent px-2 text-[12.5px] text-[#1F1611] outline-none placeholder:text-[#9A8573]"
+                className="h-8.5 w-56 bg-transparent px-2 text-[12.5px] text-[#1F1611] outline-none placeholder:text-[#9A8573]"
               />
               <button
                 type="submit"
                 disabled={loadingGeo}
-                className="cursor-pointer rounded-full bg-[#231610] px-3 py-1.5 text-[11.5px] font-medium text-[#F7F3EC] transition-colors hover:bg-[#3A251B] disabled:opacity-50"
+                className="cursor-pointer rounded-md bg-[#231610] px-2.5 py-1 text-[11.5px] font-medium text-[#F7F3EC] transition-colors hover:bg-[#3A251B] disabled:opacity-50"
               >
-                Ir
+                Buscar
               </button>
             </form>
 
@@ -349,7 +340,7 @@ export default function App() {
               type="button"
               onClick={handleUseMyLocation}
               disabled={loadingGeo}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#DFD3C2] bg-white px-3 py-2 text-[12px] font-medium text-[#231610] transition-colors hover:border-[#C87D3B] hover:bg-[#FBF6EE] disabled:opacity-60"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#DFD3C2] bg-white px-3 py-1.5 text-[12px] font-medium text-[#231610] transition-colors hover:border-[#A8622E] hover:bg-[#FBF6EE] disabled:opacity-60"
             >
               {loadingGeo ? (
                 <Loader2 className="size-3.5 animate-spin text-[#C87D3B]" />
@@ -407,19 +398,18 @@ export default function App() {
               </div>
             </div>
 
-            {/* Amenity chips */}
+            {/* Amenity filters — calm minimal toggles */}
             <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-0.5 lg:pb-0">
               <button
                 type="button"
                 aria-pressed={onlyOpen}
                 onClick={() => setOnlyOpen((v) => !v)}
-                className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 text-[12px] font-medium transition-colors ${
+                className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-md border px-2.5 py-1 text-[12px] font-medium transition-colors ${
                   onlyOpen
                     ? "border-[#2D5A3D] bg-[#2D5A3D] text-white"
-                    : "border-[#DFD3C2] bg-white text-[#4A382B] hover:border-[#C87D3B]"
+                    : "border-[#E3D9CA] bg-white/80 text-[#4A382B] hover:border-[#C2B19C]"
                 }`}
               >
-                <Clock className="size-3" />
                 <span>Aberto agora</span>
               </button>
 
@@ -431,15 +421,12 @@ export default function App() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => toggleAmenity(key)}
-                    className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 text-[12px] font-medium transition-colors ${
+                    className={`inline-flex shrink-0 cursor-pointer items-center rounded-md border px-2.5 py-1 text-[12px] font-medium transition-colors ${
                       active
                         ? "border-[#231610] bg-[#231610] text-[#F7F3EC]"
-                        : "border-[#DFD3C2] bg-white text-[#4A382B] hover:border-[#C87D3B]"
+                        : "border-[#E3D9CA] bg-white/80 text-[#4A382B] hover:border-[#C2B19C]"
                     }`}
                   >
-                    {key === "specialty" && <Sparkles className="size-3" />}
-                    {key === "wifi" && <Wifi className="size-3" />}
-                    {key === "outlets" && <PlugZap className="size-3" />}
                     <span>{AMENITY_META[key].short}</span>
                   </button>
                 );
@@ -449,14 +436,14 @@ export default function App() {
                 type="button"
                 aria-pressed={onlyFavorites}
                 onClick={() => setOnlyFavorites((v) => !v)}
-                className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 text-[12px] font-medium transition-colors ${
+                className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-md border px-2.5 py-1 text-[12px] font-medium transition-colors ${
                   onlyFavorites
-                    ? "border-[#B84A39] bg-[#B84A39] text-white"
-                    : "border-[#DFD3C2] bg-white text-[#4A382B] hover:border-[#B84A39]"
+                    ? "border-[#9F3D2E] bg-[#9F3D2E] text-white"
+                    : "border-[#E3D9CA] bg-white/80 text-[#4A382B] hover:border-[#9F3D2E]"
                 }`}
               >
                 <Heart className="size-3" />
-                <span>Favoritos ({favorites.length})</span>
+                <span>Salvos ({favorites.length})</span>
               </button>
             </div>
           </div>
@@ -556,9 +543,9 @@ export default function App() {
             </div>
           </div>
 
-          <div className="flex-1 space-y-2.5 overflow-y-auto p-3 lg:p-4">
+          <div className="flex-1 divide-y divide-[#EAE0D2] overflow-y-auto">
             {filteredCafes.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-[#D6C8B4] bg-[#F7F3EC] p-6 text-center">
+              <div className="m-4 rounded-xl border border-dashed border-[#D6C8B4] bg-[#F7F3EC] p-6 text-center">
                 <Coffee className="mx-auto size-7 text-[#A3846B]" />
                 <p className="mt-2 font-serif text-[16px] font-medium text-[#231610]">
                   Nenhuma cafeteria com esses filtros
@@ -569,7 +556,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={resetToSaudeDemo}
-                  className="mt-4 cursor-pointer rounded-full bg-[#231610] px-4 py-1.5 text-[12px] font-medium text-[#F7F3EC]"
+                  className="mt-4 cursor-pointer rounded-lg bg-[#231610] px-4 py-1.5 text-[12px] font-medium text-[#F7F3EC]"
                 >
                   Limpar filtros
                 </button>
@@ -584,31 +571,25 @@ export default function App() {
                     onClick={() => {
                       setSelectedId(cafe.id);
                     }}
-                    className={`group cursor-pointer rounded-xl border p-3.5 transition-all ${
+                    className={`group cursor-pointer px-4 py-3.5 transition-colors ${
                       isSelected
-                        ? "border-[#C87D3B] bg-white shadow-[0_6px_22px_rgba(35,22,16,0.08)]"
-                        : "border-[#E6DDD0] bg-white/80 hover:border-[#D3C3AE] hover:bg-white"
+                        ? "bg-white shadow-[inset_3px_0_0_#A8622E]"
+                        : "bg-transparent hover:bg-white/60"
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <div className="flex items-center gap-2">
-                          <span
-                            className="inline-block size-2.5 shrink-0 rounded-full"
-                            style={{ backgroundColor: cafe.accentHex }}
-                          />
-                          <h2 className="truncate font-serif text-[16px] font-semibold leading-snug text-[#1F1611]">
-                            {cafe.name}
-                          </h2>
-                        </div>
+                        <h2 className="truncate font-serif text-[16.5px] font-semibold leading-snug text-[#1F1611]">
+                          {cafe.name}
+                        </h2>
                         <p className="mt-0.5 truncate text-[12px] text-[#755F4D]">
                           {cafe.neighborhood} · {cafe.roastProfile}
                         </p>
                       </div>
 
                       <div className="flex shrink-0 items-center gap-1.5">
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[#F7F0E6] px-2 py-0.5 font-mono text-[11.5px] font-medium text-[#231610]">
-                          <Star className="size-3 fill-[#C87D3B] text-[#C87D3B]" />
+                        <span className="inline-flex items-center gap-1 font-mono text-[12px] font-medium text-[#231610]">
+                          <Star className="size-3 fill-[#A8622E] text-[#A8622E]" />
                           {cafe.rating.toFixed(1).replace(".", ",")}
                         </span>
                         <button
@@ -620,23 +601,23 @@ export default function App() {
                             e.stopPropagation();
                             toggleFavorite(cafe.id);
                           }}
-                          className="grid size-7 cursor-pointer place-items-center rounded-full text-[#9B8573] transition-colors hover:bg-[#F5ECE0] hover:text-[#B84A39]"
+                          className="grid size-6 cursor-pointer place-items-center rounded-md text-[#9B8573] transition-colors hover:bg-[#F1E8DC] hover:text-[#9F3D2E]"
                         >
                           <Heart
                             className={`size-3.5 ${
-                              isFav ? "fill-[#B84A39] text-[#B84A39]" : ""
+                              isFav ? "fill-[#9F3D2E] text-[#9F3D2E]" : ""
                             }`}
                           />
                         </button>
                       </div>
                     </div>
 
-                    <p className="mt-2 line-clamp-2 text-[12.5px] leading-relaxed text-[#574537]">
+                    <p className="mt-1.5 line-clamp-2 text-[12.5px] leading-relaxed text-[#574537]">
                       {cafe.description}
                     </p>
 
-                    <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-[#F1E9DD] pt-2.5 text-[11.5px]">
-                      <div className="flex items-center gap-2 font-mono text-[#5B483A]">
+                    <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11.5px]">
+                      <div className="flex items-center gap-1.5 font-mono text-[#6B5747]">
                         <span>{formatDistance(cafe.distance)}</span>
                         <span className="text-[#C7B8A5]">·</span>
                         <span>{walkingMinutes(cafe.distance)} min a pé</span>
@@ -645,15 +626,10 @@ export default function App() {
                       </div>
 
                       <span
-                        className={`inline-flex items-center gap-1 font-medium ${
+                        className={`font-medium ${
                           cafe.openNow ? "text-[#25603B]" : "text-[#9A4B3C]"
                         }`}
                       >
-                        <span
-                          className={`size-1.5 rounded-full ${
-                            cafe.openNow ? "bg-[#2D7A4B]" : "bg-[#B84A39]"
-                          }`}
-                        />
                         {cafe.openNow
                           ? `Aberto até ${cafe.closeHour}h`
                           : `Abre às ${cafe.openHour}h`}
@@ -723,20 +699,12 @@ export default function App() {
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span
-                        className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono text-[10.5px] font-medium text-white"
-                        style={{ backgroundColor: selectedCafe.accentHex }}
-                      >
-                        <Coffee className="size-3" />
-                        {selectedCafe.neighborhood}
-                      </span>
-                      <span className="font-mono text-[11px] text-[#6E5A49]">
-                        {formatDistance(selectedCafe.distance)} ·{" "}
-                        {walkingMinutes(selectedCafe.distance)} min a pé
-                      </span>
-                    </div>
-                    <h3 className="mt-1.5 font-serif text-[19px] font-semibold leading-tight text-[#1F1611]">
+                    <p className="font-mono text-[11px] text-[#7D6654]">
+                      {selectedCafe.neighborhood} ·{" "}
+                      {formatDistance(selectedCafe.distance)} ·{" "}
+                      {walkingMinutes(selectedCafe.distance)} min a pé
+                    </p>
+                    <h3 className="mt-1 font-serif text-[19px] font-semibold leading-tight text-[#1F1611]">
                       {selectedCafe.name}
                     </h3>
                     <p className="mt-0.5 text-[12px] text-[#6E5A49]">
@@ -745,37 +713,27 @@ export default function App() {
                   </div>
 
                   <div className="flex shrink-0 flex-col items-end">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[#231610] px-2.5 py-1 font-mono text-[12px] font-medium text-[#F7F3EC]">
-                      <Star className="size-3 fill-[#C87D3B] text-[#C87D3B]" />
+                    <span className="inline-flex items-center gap-1 font-mono text-[13px] font-semibold text-[#1F1611]">
+                      <Star className="size-3.5 fill-[#A8622E] text-[#A8622E]" />
                       {selectedCafe.rating.toFixed(1).replace(".", ",")}
                     </span>
-                    <span className="mt-1 font-mono text-[10.5px] text-[#8A725E]">
+                    <span className="mt-0.5 font-mono text-[10.5px] text-[#8A725E]">
                       {selectedCafe.reviewCount} avaliações
                     </span>
                   </div>
                 </div>
 
-                {/* Signature drink & methods */}
-                <div className="mt-3 rounded-xl border border-[#EAE0D2] bg-white/85 px-3 py-2">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#9A7250]">
-                    Destaque da casa
-                  </p>
-                  <p className="mt-0.5 text-[12.5px] font-medium text-[#231610]">
+                {/* Signature drink & methods — flat editorial lines, no card-in-card */}
+                <div className="mt-3 border-t border-[#E8DEC9] pt-2.5">
+                  <p className="text-[12.5px] font-medium text-[#231610]">
                     {selectedCafe.signatureDrink}
                   </p>
-                  <div className="mt-1.5 flex flex-wrap gap-1">
-                    {selectedCafe.methods.map((method) => (
-                      <span
-                        key={method}
-                        className="rounded-md bg-[#F3ECE1] px-2 py-0.5 font-mono text-[10.5px] text-[#5B4636]"
-                      >
-                        {method}
-                      </span>
-                    ))}
-                  </div>
+                  <p className="mt-1 font-mono text-[11px] text-[#7A6351]">
+                    {selectedCafe.methods.join(" · ")}
+                  </p>
                 </div>
 
-                <p className="mt-2.5 text-[12px] text-[#5E4B3C]">
+                <p className="mt-2 text-[12px] text-[#5E4B3C]">
                   {selectedCafe.vibeNote}
                 </p>
 
